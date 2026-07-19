@@ -12,18 +12,6 @@ then
   alias ssh-agent="ssh-agent.exe"
 fi
 
-# add dart when available
-if [ -d "/usr/lib/dart/bin" ]
-then
-  export PATH="/usr/lib/dart/bin:${PATH}"
-fi
-
-# add rust when available
-if [ -d "$HOME/.cargo/bin" ]
-then
-  export PATH="$HOME/.cargo/bin:$PATH"
-fi
-
 # add go when available
 if [ -d "${HOME}/workspace/go" ]
 then
@@ -41,12 +29,6 @@ if [ -d "${HOME}/.local/bin" ]
 then
   export PATH="${HOME}/.local/bin:${PATH}"
   export MANTPATH=":${HOME}/.local/share/man"
-fi
-
-# add Poetry when available
-if [ -d "${HOME}/.poetry/bin" ]
-then
-  PATH="${HOME}/.poetry/bin:${PATH}"
 fi
 
 # add OpenCode when available
