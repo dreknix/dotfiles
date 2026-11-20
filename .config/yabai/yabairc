@@ -74,6 +74,10 @@ yabai -m config mouse_action2 resize
 
 yabai -m config mouse_drop_action swap
 
+#
+# check the app and window title with: yabai -m query --windows | grep -E '"app"|"title"'
+#
+
 # ignore the following Apps
 yabai -m rule --add app="^System Settings$" manage=off
 yabai -m rule --add app="^Calculator$" manage=off
@@ -87,6 +91,13 @@ yabai -m rule --add app="^Cisco Secure Client$" manage=off
 yabai -m rule --add app="^DFN VoIP-Centrex$" manage=off
 yabai -m rule --add app="^zoom.us$" manage=off
 
+# Proxmox VNC console in Firefox
+yabai -m rule --add label="ff-proxmox" app="^Firefox$" title="^(QEMU \(.*\) - noVNC|(VM|CT|vm|ct) [0-9]+ \('.*'\))" manage=off
+yabai -m rule --add label="ff-srm" app="^Firefox$" title="^(Einkaufswagen anzeigen|Einkaufen in 3 Schritten:)" manage=off
+
+# track winodw title changes
+yabai -m signal --add event=window_title_changed app="^Firefox$" action="yabai -m rule --apply ff-proxmox; yabai -m rule --apply ff-srm"
+
 # starting JankyBorders
 #
 # https://github.com/FelixKratz/JankyBorders
@@ -96,3 +107,4 @@ yabai -m rule --add app="^zoom.us$" manage=off
 borders active_color=0xffeba0ac inactive_color=0xff6c7086 width=5.0 &
 
 echo "yabai configuration loaded.."
+yabai -m rule --apply
