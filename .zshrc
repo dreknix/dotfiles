@@ -31,6 +31,7 @@ source "${ZINIT_HOME}/zinit.zsh"
 
 # Add in zsh plugins
 zinit load atuinsh/atuin
+export ATUIN_TMUX_POPUP=true
 
 ### https://github.com/urbainvaes/fzf-marks
 ###
