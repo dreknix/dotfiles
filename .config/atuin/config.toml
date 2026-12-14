@@ -16,6 +16,8 @@ inline_height = 20
 # start the daemon outside of atuin (e.g., for servers)
 # on macos: `brew services start atuin`
 # on linux:
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now atuin-daemon.service
 [daemon]
 enabled = true
 
