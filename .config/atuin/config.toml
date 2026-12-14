@@ -1,5 +1,5 @@
 ## address of the sync server
-sync_address = "https://app3.ncps.tuhh.de"
+sync_address = "https://hubsh.ncps.tuhh.de"
 
 ## which filter mode to use by default
 filter_mode = "session"
