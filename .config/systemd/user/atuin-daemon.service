@@ -1,0 +1,10 @@
+[Unit]
+Description=Atuin shell history daemon
+
+[Service]
+ExecStart=/usr/local/bin/atuin daemon
+Environment=ATUIN_LOG=warn
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
