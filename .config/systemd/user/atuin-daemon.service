@@ -2,7 +2,8 @@
 Description=Atuin shell history daemon
 
 [Service]
-ExecStart=/usr/local/bin/atuin daemon
+ExecSearchPath=%h/.local/bin:/usr/local/bin:/usr/bin
+ExecStart=atuin daemon
 Environment=ATUIN_LOG=warn
 Restart=on-failure
 
