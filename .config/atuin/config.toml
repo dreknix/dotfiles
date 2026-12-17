@@ -27,7 +27,7 @@ name = "catppuccin-mocha-mauve"
 [ai]
 enabled = false
 
-#[tmux]
-#enabled = true
+[tmux]
+enabled = false
 #width = "60%"
 #height = "60%"
